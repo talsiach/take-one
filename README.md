@@ -112,7 +112,7 @@ While it works, each job posts one line when it finishes, so you can step in.
 | 11 | Reviewer | scores the cut, and sends it back when it is not good enough |
 | 12 | Social copywriter | writes the posts |
 
-They are jobs, not twelve agents: one session does most of them, and long films split the build. The reviewer is always fresh eyes: it never saw the work, it scores the finished cut, and under the bar the film goes back, three rounds at most.
+They are jobs, not twelve agents: one session does most of them, and long films split the build. The reviewer is always fresh eyes: it never saw the work, it scores the finished cut, and under the bar the film gets one fix pass and then comes to you with the score and what is still open. Your notes move a film more than more review rounds do.
 
 ### 5. Get the film
 

@@ -36,8 +36,8 @@ Learned on an app-builder music video (Sep 2026). A center crop of a 16:9 film l
 ## Tall first, not a wide film in a band
 
 A recompose keeps a wide film's shapes; a film made for the tall screen uses the height. When the cut is mainly for Reels, Shorts or TikTok, design every beat tall from the storyboard on:
-- The picture fills the upper two thirds, the caption takes the lower third. No wide scenery strip across the middle with empty space above and below: on one channel's Shorts the wide art sat in a middle band and half the phone screen was empty paper.
-- Stack big words ("$50" over "MILLION") instead of one long line.
+- The picture fills the upper two thirds, the caption takes the lower third. No wide scenery strip across the middle with empty space above and below: on a set of Shorts the wide art sat in a middle band and half the phone screen was empty paper.
+- Stack big words ("$5" over "MILLION") instead of one long line.
 - Nothing half hidden in the first frame: the logo, the subject and the hook line all whole.
 - One idea on screen at a time; never the same number or date twice in one frame (if it is big in the picture, hide it in the caption).
 - Judge frames on a phone-size view, not the editing screen.

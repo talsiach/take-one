@@ -10,8 +10,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
-const ARGS = process.argv.slice(2), pi = ARGS.indexOf('--phone'), PHONE = pi >= 0 ? String(ARGS.splice(pi, 2)[1] || '') : '';
-if (!ARGS[0] || (pi >= 0 && !/^[a-z0-9][a-z0-9.-]*$/i.test(PHONE))) { console.error('usage: node server.mjs <folder with the exported .mp4 cuts> [port] [--phone <computer name on your private network>]'); process.exit(1); }
+const ARGS = process.argv.slice(2).flatMap((a) => (a.startsWith('--phone=') ? ['--phone', a.slice(8)] : [a])), pi = ARGS.indexOf('--phone'), PHONE = pi >= 0 ? String(ARGS.splice(pi, 2)[1] || '') : '';
+if (pi >= 0 && !/^[a-z0-9][a-z0-9.-]*$/i.test(PHONE)) { console.error('--phone needs the computer\'s name on your network: letters, digits, dots and dashes only'); process.exit(1); }
+if (!ARGS[0]) { console.error('usage: node server.mjs <folder with the exported .mp4 cuts> [port] [--phone <computer name on your private network>]'); process.exit(1); }
 const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.resolve(ARGS[0]), DIR = path.join(OUT, 'review-notes'), NOTES = path.join(DIR, 'notes.json'), SHOTS = path.join(DIR, 'shots'), LOG = path.join(DIR, 'sent.log'), PORT = Number(ARGS[1] || 4400);
 const KEY = PHONE ? crypto.randomBytes(12).toString('hex') : '', esc = (t) => t.replace(/[.]/g, '\\.');
 const HOSTS = new RegExp('^(localhost|127\\.0\\.0\\.1' + (PHONE ? '|' + esc(PHONE.toLowerCase()) : '') + '):\\d+$');
@@ -25,19 +26,24 @@ const cuts = () => fs.readdirSync(OUT).filter((f) => /\.mp4$/i.test(f) && !/sile
 const body = (req) => new Promise((res) => { const c = []; req.on('data', (d) => c.push(d)); req.on('end', () => { try { res(JSON.parse(Buffer.concat(c).toString() || '{}')); } catch { res({}); } }); });
 const json = (res, code, o) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
 function file(req, res, p, type) {
-  if (!fs.existsSync(p)) { res.writeHead(404); return res.end('not found'); }
+  if (!fs.existsSync(p) || !fs.statSync(p).isFile()) { res.writeHead(404); return res.end('not found'); }
   const size = fs.statSync(p).size, r = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
   if (r) { const a = r[1] ? Number(r[1]) : 0, b = r[2] ? Math.min(Number(r[2]), size - 1) : size - 1;
     res.writeHead(206, { 'content-type': type, 'accept-ranges': 'bytes', 'content-range': `bytes ${a}-${b}/${size}`, 'content-length': b - a + 1 }); return fs.createReadStream(p, { start: a, end: b }).pipe(res); }
   res.writeHead(200, { 'content-type': type, 'accept-ranges': 'bytes', 'content-length': size, 'cache-control': 'no-store' }); fs.createReadStream(p).pipe(res);
 }
-http.createServer(async (req, res) => {
+http.createServer(async (req, res) => { try { await handle(req, res); } catch (e) {               // a bad request gets an error, never stops the room
+  console.error('request failed:', e.message); if (!res.headersSent) { res.writeHead(400); } res.end(); } }).listen(PORT, PHONE ? '0.0.0.0' : '127.0.0.1', () => {
+  console.log(`Take One review room on http://localhost:${PORT}`);
+  if (PHONE) console.log(`Phone link (private network only, new key each start): http://${PHONE}:${PORT}/?key=${KEY}`);
+});
+async function handle(req, res) {
   // the room answers only its own page: another website open in the same browser cannot read the notes or plant one
   const host = String(req.headers.host || ''), origin = req.headers.origin;
   if (!HOSTS.test(host.toLowerCase()) || (origin && origin !== 'http://' + host)) { res.writeHead(403); return res.end('forbidden'); }
   const u = new URL(req.url, 'http://x'), p = decodeURIComponent(u.pathname);
   if (PHONE && !local(req)) {                                                                                    // phone link: the key opens the room once, then a cookie keeps it open
-    if (u.searchParams.get('key') === KEY) { res.writeHead(302, { 'set-cookie': `rr=${KEY}; HttpOnly; SameSite=Strict; Path=/`, location: p }); return res.end(); }
+    if (u.searchParams.get('key') === KEY) { res.writeHead(302, { 'set-cookie': `rr=${KEY}; HttpOnly; SameSite=Strict; Path=/`, location: '/' }); return res.end(); }
     if (!keyed(req)) { res.writeHead(403); return res.end('forbidden: open the link with its key'); }
   }
   if (p === '/') return file(req, res, path.join(HERE, 'index.html'), 'text/html; charset=utf-8');
@@ -59,7 +65,4 @@ http.createServer(async (req, res) => {
   if (p === '/api/send' && req.method === 'POST') { const b = await body(req), d = load(); d.sent.push({ at: new Date().toISOString(), cut: String(b.cut || ''), open: d.notes.filter((n) => !n.done).length }); save(d);
     const line = `SENT ${d.notes.filter((n) => !n.done).length} open notes on ${b.cut || ''}`; console.log(line); fs.appendFileSync(LOG, line + '\n'); return json(res, 200, { ok: true }); }
   res.writeHead(404); res.end('not found');
-}).listen(PORT, PHONE ? '0.0.0.0' : '127.0.0.1', () => {
-  console.log(`Take One review room on http://localhost:${PORT}`);
-  if (PHONE) console.log(`Phone link (private network only, new key each start): http://${PHONE}:${PORT}/?key=${KEY}`);
-});
+}

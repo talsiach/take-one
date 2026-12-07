@@ -16,7 +16,7 @@ Score each axis 1-10:
 | Data accuracy | every figure real and sourced, or labelled "Example data" |
 | Sound sync | hits, cuts and hook words land on the measured frame or beat |
 
-Then name **the 3 worst problems with timestamps** ("0:07.2 the handoff text blurs for 4 frames"), fix them, re-export and score again. **Loop until every axis is 8+.** Keep the reference comparison too (frames side by side with the reference, one 1-10 score, the three biggest gaps closed or priced); the rubric finds the bugs, the reference sets the bar.
+Then name **the 3 worst problems with timestamps** ("0:07.2 the handoff text blurs for 4 frames"), fix them, re-export and score again. **Two fix rounds at most**, then the fresh reviewer (SKILL.md step 5); a round that does not raise the score ends the loop. Keep the reference comparison too (frames side by side with the reference, one 1-10 score, the three biggest gaps closed or priced); the rubric finds the bugs, the reference sets the bar.
 
 **The agency bar, for a launch or product film.** When the person gave no reference, the bar is what agency-made launch films do (`references/directed-look.md`). In the part that explains the product, an 8 on variety and composition means:
 - [ ] the real thing is on screen (the product's own screen, its footage, its output), not an invented picture of it
