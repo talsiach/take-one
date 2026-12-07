@@ -1,14 +1,22 @@
 // review-room/server.mjs : a local review room for the cuts of a film. Watch a cut, click on the picture, leave a note on that exact frame.
-// Nothing leaves this computer: it only listens on 127.0.0.1.
+// Nothing leaves this computer: by default it only listens on 127.0.0.1.
 // Usage: node server.mjs <folder with the exported .mp4 cuts> [port=4400]     then open http://localhost:4400
+// Phone link (off by default): add --phone <this computer's name on your private network>, e.g. its Tailscale machine name.
+//   It then also listens on the network, answers only that name, and asks for a key that is new on every start (printed with the link).
 // Notes go to <folder>/review-notes/notes.json, a snapshot of each noted frame (pin drawn in) to <folder>/review-notes/shots/,
 // and every press of "Send notes" adds a line starting SENT to <folder>/review-notes/sent.log (watch that file to be told).
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-if (!process.argv[2]) { console.error('usage: node server.mjs <folder with the exported .mp4 cuts> [port]'); process.exit(1); }
-const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.resolve(process.argv[2]), DIR = path.join(OUT, 'review-notes'), NOTES = path.join(DIR, 'notes.json'), SHOTS = path.join(DIR, 'shots'), LOG = path.join(DIR, 'sent.log'), PORT = Number(process.argv[3] || 4400);
+import crypto from 'node:crypto';
+const ARGS = process.argv.slice(2), pi = ARGS.indexOf('--phone'), PHONE = pi >= 0 ? String(ARGS.splice(pi, 2)[1] || '') : '';
+if (!ARGS[0] || (pi >= 0 && !/^[a-z0-9][a-z0-9.-]*$/i.test(PHONE))) { console.error('usage: node server.mjs <folder with the exported .mp4 cuts> [port] [--phone <computer name on your private network>]'); process.exit(1); }
+const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.resolve(ARGS[0]), DIR = path.join(OUT, 'review-notes'), NOTES = path.join(DIR, 'notes.json'), SHOTS = path.join(DIR, 'shots'), LOG = path.join(DIR, 'sent.log'), PORT = Number(ARGS[1] || 4400);
+const KEY = PHONE ? crypto.randomBytes(12).toString('hex') : '', esc = (t) => t.replace(/[.]/g, '\\.');
+const HOSTS = new RegExp('^(localhost|127\\.0\\.0\\.1' + (PHONE ? '|' + esc(PHONE.toLowerCase()) : '') + '):\\d+$');
+const local = (req) => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
+const keyed = (req) => (String(req.headers.cookie || '').match(/(?:^|;\s*)rr=([a-f0-9]+)/) || [])[1] === KEY;
 fs.mkdirSync(SHOTS, { recursive: true });
 const load = () => { try { return JSON.parse(fs.readFileSync(NOTES, 'utf8')); } catch { return { notes: [], sent: [] }; } };
 const save = (d) => fs.writeFileSync(NOTES, JSON.stringify(d, null, 1));
@@ -26,8 +34,12 @@ function file(req, res, p, type) {
 http.createServer(async (req, res) => {
   // the room answers only its own page: another website open in the same browser cannot read the notes or plant one
   const host = String(req.headers.host || ''), origin = req.headers.origin;
-  if (!/^(localhost|127\.0\.0\.1):\d+$/.test(host) || (origin && origin !== 'http://' + host)) { res.writeHead(403); return res.end('forbidden'); }
+  if (!HOSTS.test(host.toLowerCase()) || (origin && origin !== 'http://' + host)) { res.writeHead(403); return res.end('forbidden'); }
   const u = new URL(req.url, 'http://x'), p = decodeURIComponent(u.pathname);
+  if (PHONE && !local(req)) {                                                                                    // phone link: the key opens the room once, then a cookie keeps it open
+    if (u.searchParams.get('key') === KEY) { res.writeHead(302, { 'set-cookie': `rr=${KEY}; HttpOnly; SameSite=Strict; Path=/`, location: p }); return res.end(); }
+    if (!keyed(req)) { res.writeHead(403); return res.end('forbidden: open the link with its key'); }
+  }
   if (p === '/') return file(req, res, path.join(HERE, 'index.html'), 'text/html; charset=utf-8');
   const LOGO = path.join(HERE, '..', '..', 'assets', 'logo');                                                  // the Take One mark and wordmark
   if (p === '/favicon.ico') return file(req, res, path.join(LOGO, 'take-one-mark.svg'), 'image/svg+xml');
@@ -47,4 +59,7 @@ http.createServer(async (req, res) => {
   if (p === '/api/send' && req.method === 'POST') { const b = await body(req), d = load(); d.sent.push({ at: new Date().toISOString(), cut: String(b.cut || ''), open: d.notes.filter((n) => !n.done).length }); save(d);
     const line = `SENT ${d.notes.filter((n) => !n.done).length} open notes on ${b.cut || ''}`; console.log(line); fs.appendFileSync(LOG, line + '\n'); return json(res, 200, { ok: true }); }
   res.writeHead(404); res.end('not found');
-}).listen(PORT, '127.0.0.1', () => console.log(`Take One review room on http://localhost:${PORT}`));
+}).listen(PORT, PHONE ? '0.0.0.0' : '127.0.0.1', () => {
+  console.log(`Take One review room on http://localhost:${PORT}`);
+  if (PHONE) console.log(`Phone link (private network only, new key each start): http://${PHONE}:${PORT}/?key=${KEY}`);
+});

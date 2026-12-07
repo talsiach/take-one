@@ -51,6 +51,8 @@ Nothing paid is needed. The code-only way is free: type, shapes, motion, product
 
 Both are affiliate links.
 
+Already have a ChatGPT plan? It includes **Codex**, and Take One can use it to make the real-looking pictures at no extra cost. It checks what you have connected and offers it at the pitch.
+
 ## How to work with it
 
 ### 1. Say what you want

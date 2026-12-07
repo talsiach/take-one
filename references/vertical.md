@@ -25,6 +25,23 @@ Learned on an app-builder music video (Sep 2026). A center crop of a 16:9 film l
 - Wide panels (a counter, a report, a confirmation card) become compact full-width strips above or below the subject, not centered blocks.
 - Karaoke strips auto-shrink to fit about 900 px wide.
 
+### What each part of the screen is (Instagram Reels, measured at 1080x1920)
+- Top 230 px: the app's header. Bottom 370 px (below y 1550): the account name and caption cover it.
+- The like, comment, share and send buttons: x 930 and right, from about y 985 down. Above that height the right edge is free.
+- So the widest box for a Reel is about x 46-1033, y 229-1550, minus the button corner. The box above (x 56-940, y 250-1480) is the stricter one that also clears TikTok and Shorts; use it when one cut goes to all three.
+- Captions spoken on screen sit centred just above the covered bottom (about y 1340-1500): lead-in words small on one line (about 52 px), the key word large on the line under it (about 108 px), each appearing on its word.
+- The same cut shown in a 4:5 feed (LinkedIn, X, the Instagram grid) keeps only about y 285-1635: nothing the film needs outside that band.
+- Check: lay a safe-zone overlay over four frames (start, a caption, a busy frame, the end card) and read the sheet.
+
+## Tall first, not a wide film in a band
+
+A recompose keeps a wide film's shapes; a film made for the tall screen uses the height. When the cut is mainly for Reels, Shorts or TikTok, design every beat tall from the storyboard on:
+- The picture fills the upper two thirds, the caption takes the lower third. No wide scenery strip across the middle with empty space above and below: on one channel's Shorts the wide art sat in a middle band and half the phone screen was empty paper.
+- Stack big words ("$50" over "MILLION") instead of one long line.
+- Nothing half hidden in the first frame: the logo, the subject and the hook line all whole.
+- One idea on screen at a time; never the same number or date twice in one frame (if it is big in the picture, hide it in the caption).
+- Judge frames on a phone-size view, not the editing screen.
+
 ## Check
 
 - Contact sheet of the vertical at the same times as the landscape one, then larger frames of every shot with type near a face or an edge.

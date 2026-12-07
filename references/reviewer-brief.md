@@ -8,7 +8,8 @@ The reviewer is a new agent that has seen none of the work. It stands in for a s
 - **It reads the pack and the film, nothing else.** No conversation, no storyboard, no code, no notes, no earlier score. Say so in the brief, and name the one folder it may open.
 - **It cannot hear.** Give it the measurements instead: loudness, where the music is quiet, where it hits hardest, every word with its time.
 - **Tell it what is locked.** If the look is the brand's own, or the words are a song's lyrics that cannot change, say so, or it will spend its three problems on things nobody can fix.
-- **Three rounds at most.** Still under the bar after three: stop, deliver with the score and the open problems, and let the person decide. Never report a pass that did not happen.
+- **One round, then the person.** Under the bar: one fix pass on what it named, then show the cut with the score and the open problems. A second round (a new reviewer) only if the person asked for a run to the bar and the fix changed a lot. Two rounds at most; a round that does not raise the score ends the loop. Never report a pass that did not happen.
+- **It reads the whole film every round,** not only the shots that changed. Fixes break things next to them.
 - **Fix what it names before the master.** A fix made after the last review has not been reviewed; say that when you deliver.
 
 ## Build the pack
@@ -45,4 +46,4 @@ Then fill in `WORDS-AND-SOUND.md` in the pack: who the film is for and where it 
 
 Both are in the room for a reason: the taste knows the owner, the reviewer stands in for a stranger. On a film made this way the two agreed on every large problem (weak drawing in the first frame, the loudest moment landing on an empty picture, people who read as icons). They split twice, both times on words: the taste asked for key words only and for a phrase to be said once; the stranger then could not follow the film muted, and called unlabelled cards "empty boxes". When they split on whether a viewer can follow, the stranger wins, because that is the one thing the owner cannot judge from inside.
 
-On a three-minute song clip the fresh reviewer scored every cut 0.5 to 1.5 points above the owner, and stopped moving at about 7.5. The owner's own notes, pinned on frames, moved the score more than another review round did. When the score stalls, show the person; do not run a fourth reviewer.
+On a three-minute song clip the fresh reviewer scored every cut 0.5 to 1.5 points above the owner, and stopped moving at about 7.5. The owner's own notes, pinned on frames, moved the score more than another review round did. When the score stalls, show the person; do not run another reviewer.

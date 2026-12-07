@@ -8,7 +8,7 @@ One creator, 23 Sep 2026: "I made this with one prompt using Opus 5.5 / I spoke 
 2. **A clear target + fixed constraints:** remake X with the exact same audio; style direction in a few vivid words (there: a K-pop idol version of the character, AI Twitter memes, huge kinetic lyrics).
 3. **Tools, with a budget:** an image model (fal) for character/set designs; a video model (Seedance 2.5) with the song as audio reference for lip-sync and choreography; ElevenLabs for sound design. That run allowed up to about $2K of credits. Always agree a budget with the user; never assume one.
 4. **The rotoscope trick:** generate reference footage with the video model, then **redraw everything in JavaScript on top of it** so only the drawing shows. Video-model motion, code-drawn look. This is why the movement feels real and the style stays consistent.
-5. **Self-review loops, explicitly:** build loops that check sync, rewatch, screenshot, iterate until it's right ("make no mistakes").
+5. **Self-review loops, explicitly:** build loops that check sync, rewatch, screenshot and fix ("make no mistakes"). Give every loop a cap (two rounds per check, then note what is left and move on) and a stop when a round does not improve the score. An uncapped loop is where an unattended night goes: one fix helper ran six rounds of the same check and spent about three quarters of a million tokens chasing the last few hits.
 6. **Time:** let it run unattended for hours. Higher effort and longer runs produce more ambitious films.
 
 The prompt was dictated by voice in about 5 minutes ("word vomited"). A rough, rich brief beats a polished short one.
