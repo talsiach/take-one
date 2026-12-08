@@ -32,7 +32,7 @@ bash ~/.claude/skills/take-one/scripts/doctor.sh
 
 The second line checks your machine and says what is missing and what each piece is for. After that, Claude Code knows the skill in every session. A plain `git clone https://github.com/talsiach/take-one ~/.claude/skills/take-one` works too.
 
-You need Claude Code, Node 18 or later, Google Chrome and ffmpeg. So far it has been run on macOS only.
+You need Claude Code, Node 18 or later, Google Chrome and ffmpeg. It is built and used on macOS, and it has been run end to end on Windows 11 with Git Bash, thanks to [@DGProject2030](https://github.com/DGProject2030). If something breaks on Windows, open an issue.
 
 ### Works best with (optional)
 
