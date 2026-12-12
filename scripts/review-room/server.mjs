@@ -43,8 +43,9 @@ async function handle(req, res) {
   if (!HOSTS.test(host.toLowerCase()) || (origin && origin !== 'http://' + host)) { res.writeHead(403); return res.end('forbidden'); }
   const u = new URL(req.url, 'http://x'), p = decodeURIComponent(u.pathname);
   if (PHONE && !local(req)) {                                                                                    // phone link: the key opens the room once, then a cookie keeps it open
-    if (u.searchParams.get('key') === KEY) { res.writeHead(302, { 'set-cookie': `rr=${KEY}; HttpOnly; SameSite=Strict; Path=/`, location: '/' }); return res.end(); }
-    if (!keyed(req)) { res.writeHead(403); return res.end('forbidden: open the link with its key'); }
+    // serve the room straight away (no redirect): a tap on the link from a chat app is a cross-site visit, and a SameSite=Strict cookie is not sent on its redirect
+    if (u.searchParams.get('key') === KEY) { res.setHeader('set-cookie', `rr=${KEY}; HttpOnly; SameSite=Strict; Path=/`); if (p === '/') return file(req, res, path.join(HERE, 'index.html'), 'text/html; charset=utf-8'); }
+    else if (!keyed(req)) { res.writeHead(403); return res.end('forbidden: open the link with its key'); }
   }
   if (p === '/') return file(req, res, path.join(HERE, 'index.html'), 'text/html; charset=utf-8');
   const LOGO = path.join(HERE, '..', '..', 'assets', 'logo');                                                  // the Take One mark and wordmark
